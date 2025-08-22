@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #FF6B35 0%, #F7931E 25%, #FFD23F 50%, #F7931E 75%, #FF6B35 100%);
+    background-size: 400% 400%;
+    animation: battlegroundShift 4s ease-in-out infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes battlegroundShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;
+    color: #FFD700;
+    letter-spacing: 2px;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.battle-arena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid #FFD700;
+}
+
+.fighter {
+    text-align: center;
+    flex: 1;
+}
+
+.fighter-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 2px 2px 0px #000;
+    margin-bottom: 10px;
+}
+
+.fighter-stance {
+    font-size: 4rem;
+    animation: fighterBounce 1s ease-in-out infinite;
+}
+
+@keyframes fighterBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.vs-battle {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #FF0000;
+    text-shadow: 2px 2px 0px #000;
+    animation: vsFlash 1.5s ease-in-out infinite;
+}
+
+@keyframes vsFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.score {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.choices h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.fighter-move {
+    background: linear-gradient(45deg, #FF0000, #FFD700);
+    border: 3px solid #000;
+    color: white;
+    padding: 20px 30px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.fighter-move::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.fighter-move:hover::before {
+    left: 100%;
+}
+
+.fighter-move:hover {
+    background: linear-gradient(45deg, #FF4500, #FFD700);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(255, 0, 0, 0.4);
+    animation: buttonPulse 0.6s ease-in-out;
+}
+
+@keyframes buttonPulse {
+    0%, 100% { box-shadow: 0 15px 25px rgba(255, 0, 0, 0.4); }
+    50% { box-shadow: 0 15px 25px rgba(255, 0, 0, 0.8); }
+}
+
+.fighter-move:active {
+    transform: translateY(-2px) scale(1.02);
+    animation: attackShake 0.3s ease-in-out;
+}
+
+@keyframes attackShake {
+    0%, 100% { transform: translateY(-2px) scale(1.02) rotate(0deg); }
+    25% { transform: translateY(-2px) scale(1.02) rotate(-2deg); }
+    75% { transform: translateY(-2px) scale(1.02) rotate(2deg); }
+}
+
+.game-result {
+    margin-top: 30px;
+}
+
+.choices-display {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.choices-display > div {
+    flex: 1;
+}
+
+.vs {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 20px;
+}
+
+.choices-display h3 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+#player-choice, #computer-choice {
+    font-size: 3rem;
+    margin: 10px 0;
+}
+
+.battle-message {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 20px 0;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #FFD700;
+    border-radius: 10px;
+    padding: 15px;
+    text-shadow: 2px 2px 0px #000;
+    animation: messageGlow 2s ease-in-out infinite;
+}
+
+@keyframes messageGlow {
+    0%, 100% { border-color: #FFD700; }
+    50% { border-color: #FF0000; }
+}
+
+.battle-effects {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    margin: 20px 0;
+}
+
+.battle-winner {
+    animation: victoryShake 1s ease-in-out;
+    color: #00FF00;
+}
+
+.battle-loser {
+    animation: defeatFade 1s ease-in-out;
+    color: #FF0000;
+}
+
+@keyframes victoryShake {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.2) rotate(-5deg); }
+    50% { transform: scale(1.3) rotate(0deg); }
+    75% { transform: scale(1.2) rotate(5deg); }
+}
+
+@keyframes defeatFade {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.8); opacity: 0.5; }
+    100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.play-again-btn {
+    background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    border: 3px solid #000;
+    color: white;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    text-shadow: 2px 2px 0px #000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.play-again-btn:hover {
+    background: linear-gradient(45deg, #45a049, #7CB342);
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .choice-btn {
+        width: 200px;
+    }
+    
+    .choices-display {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .vs {
+        margin: 0;
+    }
+}

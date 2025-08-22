@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥊 STREET FIGHTER: Rock Paper Scissors - Camden's Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🥊 STREET FIGHTER RPS</h1>
+        <div class="battle-arena">
+            <div class="fighter" id="player-fighter">
+                <div class="fighter-name">CAMDEN</div>
+                <div class="fighter-stance">🥊</div>
+            </div>
+            <div class="vs-battle">VS</div>
+            <div class="fighter" id="computer-fighter">
+                <div class="fighter-name">CPU</div>
+                <div class="fighter-stance">🤖</div>
+            </div>
+        </div>
+        
+        <div class="score">
+            <div>You: <span id="player-score">0</span></div>
+            <div>Computer: <span id="computer-score">0</span></div>
+        </div>
+
+        <div class="choices">
+            <h2>🔥 CHOOSE YOUR ATTACK! 🔥</h2>
+            <div class="buttons">
+                <button id="rock" class="choice-btn fighter-move">🪨 ROCK SMASH</button>
+                <button id="paper" class="choice-btn fighter-move">📄 PAPER SHIELD</button>
+                <button id="scissors" class="choice-btn fighter-move">✂️ SCISSOR BLADE</button>
+            </div>
+        </div>
+
+        <div class="game-result">
+            <div class="choices-display">
+                <div>
+                    <h3>You chose:</h3>
+                    <div id="player-choice">❓</div>
+                </div>
+                <div class="vs">VS</div>
+                <div>
+                    <h3>Computer chose:</h3>
+                    <div id="computer-choice">❓</div>
+                </div>
+            </div>
+            
+            <div id="result-message" class="battle-message">Choose your attack to start the battle!</div>
+            <div id="battle-effects" class="battle-effects"></div>
+            <button id="play-again" class="play-again-btn" style="display: none;">🔄 REMATCH</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
